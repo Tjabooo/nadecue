@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Service: `KillMode=mixed`, so stopping nadecue no longer waits 10 s for a hung eww daemon (it delayed every session restart at login)
+
 ## v0.2.0 - 2026-11-17
 
 - `import`: lineup packs (JSON array of lineups; `id` updates in place)

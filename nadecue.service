@@ -8,6 +8,10 @@ ExecStart=%h/.local/bin/nadecue run
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=10
+# The eww daemon nadecue starts for its card doesn't always exit on SIGTERM (it hangs when it is
+# stopped right after starting, e.g. a session restart at login), and with the default KillMode
+# systemd then waits the whole TimeoutStopSec. mixed: once nadecue itself is gone, kill what's left.
+KillMode=mixed
 
 [Install]
 WantedBy=graphical-session.target
