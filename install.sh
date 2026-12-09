@@ -11,7 +11,7 @@ done
 if [ -n "${NADECUE_BINARY:-}" ]; then
     binary="$NADECUE_BINARY"
 else
-    cargo build --release --locked
+    nice -n 19 cargo build --release --locked   # niced: often rebuilt while a game is running
     binary=target/release/nadecue
 fi
 config="${XDG_CONFIG_HOME:-$HOME/.config}/nadecue"
